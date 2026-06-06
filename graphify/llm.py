@@ -98,6 +98,15 @@ BACKENDS: dict[str, dict] = {
         "temperature": 0,
         "max_tokens": 16384,
     },
+    "opencode-go": {
+        "base_url": "https://opencode.ai/zen/go/v1",
+        "default_model": "kimi-k2.6",
+        "env_key": "OPENCODE_GO_API_KEY",
+        "model_env_key": "GRAPHIFY_OPENCODE_GO_MODEL",
+        "pricing": {"input": 0.14, "output": 0.28},  # USD per 1M tokens — deepseek-v4-flash rates via Go plan
+        "temperature": 0,
+        "max_tokens": 16384,
+    },
     "bedrock": {
         "default_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
         "model_env_key": "GRAPHIFY_BEDROCK_MODEL",
@@ -1203,7 +1212,7 @@ def detect_backend() -> str | None:
     key now keeps you on the paid backend; remove the paid key (or pass
     --backend ollama explicitly) to route to the local model.
     """
-    for backend in ("gemini", "kimi", "claude", "openai", "deepseek"):
+    for backend in ("gemini", "kimi", "claude", "openai", "deepseek", "opencode-go"):
         if _get_backend_api_key(backend):
             return backend
     if os.environ.get("AWS_PROFILE") or os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION"):
